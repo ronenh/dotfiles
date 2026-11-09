@@ -34,6 +34,18 @@ Do these by hand after it finishes:
    `claude`, `amp`, `webi`.
 4. Sign in to the apps (Slack, Linear, Granola, Tailscale, Docker, ...).
 
+### Claude Code history
+
+Claude Code conversations and settings exist only on the local disk. Before
+leaving the old Mac, quit the Claude app and every `claude` session, then run
+`./claude-backup.fish`. It saves them to `claude-migration.tgz` in OneDrive.
+Wait for OneDrive to show the file as synced before handing the Mac back.
+
+On the new Mac, once OneDrive has synced and with the Claude app quit, run
+`./claude-restore.fish`. It moves any existing data aside with a
+`.pre-restore-<time>` suffix. Old sessions resume only when the username and
+repo checkout paths match the old Mac.
+
 ## Update
 
 After pulling changes, or editing `Brewfile`, run:
