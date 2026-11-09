@@ -26,8 +26,8 @@ Do these by hand after it finishes:
 
 1. Sign in to 1Password.
 2. Create an SSH key for this machine with `ssh-keygen -t ed25519`, add it to
-   GitHub (`pubkey` copies it), then
-   `git remote set-url origin git@github.com:ronenh/dotfiles.git`.
+   GitHub (`pubkey` copies it), then re-run `./bootstrap.fish`. If the repo
+   was cloned over https, it switches `origin` to ssh once the key works.
    Keys are per machine and are never copied between them. Secrets come
    from 1Password (`op`) or the keychain (`security`), not from files.
 3. Install the CLIs that do not come from Homebrew. They all install into `~/.local/bin`:

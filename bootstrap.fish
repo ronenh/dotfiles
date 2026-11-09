@@ -130,6 +130,27 @@ function install_dotfiles
 	end
 end
 
+function setup_remote -d "switches an https origin to ssh once a GitHub ssh key works"
+	set url (git -C $DOTFILES_ROOT remote get-url origin 2>/dev/null)
+	or return 0
+	string match -q 'https://github.com/*' $url
+	or begin
+		info "origin already uses $url"
+		return 0
+	end
+
+	# `ssh -T` exits 1 even when authentication succeeds, so check its output.
+	if ssh -T -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=accept-new git@github.com 2>&1 |
+			string match -q '*successfully authenticated*'
+		set ssh_url (string replace -r '^https://github.com/' 'git@github.com:' $url)
+		git -C $DOTFILES_ROOT remote set-url origin $ssh_url
+			and success "switched origin to $ssh_url"
+			or abort 'failed to switch origin to ssh'
+	else
+		info "origin uses https; add an ssh key to GitHub and re-run to switch it to ssh"
+	end
+end
+
 function install_fisher
 	# fisher is itself a fish function that only exists once fisher has been
 	# installed, so bootstrap it from the network the first time.
@@ -153,6 +174,10 @@ setup_gitconfig
 install_dotfiles
 	and success 'dotfiles'
 	or abort 'dotfiles'
+
+setup_remote
+	and success 'remote'
+	or abort 'remote'
 
 install_fisher
 	and success 'plugins'

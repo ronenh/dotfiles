@@ -75,7 +75,7 @@ else
 	info "cloning dotfiles into $DOTFILES_DIR"
 	mkdir -p "$(dirname "$DOTFILES_DIR")"
 	# SSH keys are usually not set up yet on a fresh machine; fall back to
-	# https and let `git remote set-url` fix it later.
+	# https. bootstrap.fish switches origin to ssh once a key works.
 	git clone "$DOTFILES_REPO" "$DOTFILES_DIR" 2>/dev/null ||
 		git clone "$DOTFILES_REPO_HTTPS" "$DOTFILES_DIR" ||
 		abort "could not clone dotfiles"
