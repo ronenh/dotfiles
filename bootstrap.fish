@@ -115,6 +115,15 @@ function install_dotfiles
 			or abort 'failed to link config file'
 	end
 
+	# fish writes a stub config.fish on first launch. stow won't replace a real
+	# file and then skips the whole fish package, so move the stub aside first.
+	set fish_config ~/.config/fish/config.fish
+	if test -f $fish_config; and not test -L $fish_config
+		mv $fish_config $fish_config.backup
+			and success "moved $fish_config to $fish_config.backup"
+			or abort "failed to backup $fish_config"
+	end
+
 	for package in $DOTFILES_ROOT/*/
 		stow -R -t ~/.config (basename $package) --ignore install\.fish --ignore '.*\.symlink' --ignore '\.DS_Store'
 			and success (basename $package)
