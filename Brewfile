@@ -102,6 +102,12 @@ cask "session-manager-plugin"
 # brew "cue"
 # Pack, ship and run any application as a lightweight container
 brew "docker"
+# Container runtimes with minimal setup (runs the Docker engine in a VM)
+brew "colima"
+# Docker CLI plugin for extended build capabilities with BuildKit
+brew "docker-buildx"
+# Isolated development environments using Docker
+brew "docker-compose"
 # Docker Credential Helper for Amazon ECR
 brew "docker-credential-helper-ecr"
 # GitHub command-line tool
