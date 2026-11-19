@@ -29,6 +29,8 @@ brew "tmux"
 # ---------------------------------------------------------------------------
 # CLI replacements and helpers
 # ---------------------------------------------------------------------------
+# Bourne-Again SHell, a UNIX command interpreter (macOS ships 3.2)
+brew "bash"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # File comparison utilities
