@@ -78,6 +78,8 @@ brew "mise"
 brew "go"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
+# Incredibly fast JavaScript runtime, bundler, test runner, and package manager
+brew "bun"
 # Fast, disk space efficient package manager
 brew "pnpm"
 # Development kit for the Java programming language
