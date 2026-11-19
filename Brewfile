@@ -92,6 +92,8 @@ brew "uv"
 # ---------------------------------------------------------------------------
 # Official Amazon AWS command-line interface
 brew "awscli"
+# Plugin for AWS CLI to start and end sessions that connect to managed instances
+cask "session-manager-plugin"
 # User-friendly launcher for Bazel
 # brew "bazelisk"
 # Format bazel BUILD files with a standard convention
