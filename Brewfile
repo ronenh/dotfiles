@@ -108,6 +108,8 @@ brew "colima"
 brew "docker-buildx"
 # Isolated development environments using Docker
 brew "docker-compose"
+# Tool for interacting with remote images and registries
+brew "crane"
 # Docker Credential Helper for Amazon ECR
 brew "docker-credential-helper-ecr"
 # GitHub command-line tool
