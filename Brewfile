@@ -94,6 +94,8 @@ brew "uv"
 brew "awscli"
 # Plugin for AWS CLI to start and end sessions that connect to managed instances
 cask "session-manager-plugin"
+# Microsoft Azure CLI 2.0
+cask "azure-cli"
 # User-friendly launcher for Bazel
 # brew "bazelisk"
 # Format bazel BUILD files with a standard convention
