@@ -217,7 +217,7 @@ cask "firefox@developer-edition"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
 # Team communication and collaboration software
-# cask "slack"
+cask "slack"
 # Tool to manage Synology NAS's across a LAN
 # cask "synologyassistant"
 # Web browser focusing on security
@@ -225,7 +225,7 @@ cask "obsidian"
 # AI-powered voice dictation
 # cask "wispr-flow"
 # Video communication and virtual meeting platform
-# cask "zoom"
+cask "zoom"
 
 # ---------------------------------------------------------------------------
 # Mac App Store apps. These are owned by the system and cannot be installed
